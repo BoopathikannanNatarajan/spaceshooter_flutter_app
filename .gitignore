@@ -1,0 +1,116 @@
+﻿# Flutter/Dart/Pub related
+.dart_tool/
+.packages
+.pub-cache/
+/build/
+/.dart_tool/
+/.pub/
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# macOS
+*.DS_Store
+
+# Xcode
+ios/Pods/
+xcuserdata/
+
+# Android
+**/local.properties
+**/android/**/local.properties
+.gradle/
+**/android/**/.gradle/
+/captures/
+
+# Generated files
+**/generated_plugin_registrant.dart
+
+# Others
+.pub/
+.packages
+
+# Windows
+windows/flutter/ephemeral/
+
+# JetBrains
+*.ipr
+*.iws
+'
+| Out-File -Encoding UTF8 .gitignore
+
+git add .gitignore
+
+git add -A
+
+# Commit (allowing for case when nothing to commit)
+$commit = git commit -m "Initial commit: space_shooter project" 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0) { Write-Output $commit }
+
+# Ensure branch name master to match remote
+git branch -M master
+
+# Try pushing to origin master
+$push = git push -u origin master 2>&1 | Out-String
+Write-Output $push
+
+# If push failed due to non-fast-forward, attempt rebase pull then push
+if ($push -match 'non-fast-forward' -or $push -match 'failed to push some refs' -or $push -match 'error:') {
+  Write-Output "Push failed, attempting to pull --rebase origin master and push again..."
+  git fetch origin
+  git pull --rebase origin master 2>&1 | Out-String | Write-Output
+  $push2 = git push -u origin master 2>&1 | Out-String
+  Write-Output $push2
+}
+cd 'C:\Users\Dancing wolf\Desktop\mini projects\space_shooter';
+# Ensure git repo
+if (-not (Test-Path .git)) { git init }
+# Create .gitignore if missing
+if (-not (Test-Path .gitignore)) {
+@'
+# Flutter/Dart/Pub related
+.dart_tool/
+.packages
+.pub-cache/
+/build/
+/.dart_tool/
+/.pub/
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# macOS
+*.DS_Store
+
+# Xcode
+ios/Pods/
+xcuserdata/
+
+# Android
+**/local.properties
+**/android/**/local.properties
+.gradle/
+**/android/**/.gradle/
+/captures/
+
+# Generated files
+**/generated_plugin_registrant.dart
+
+# Others
+.pub/
+.packages
+
+# Windows
+windows/flutter/ephemeral/
+
+# JetBrains
+*.ipr
+*.iws
